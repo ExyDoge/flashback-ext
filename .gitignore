@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+stub-mappings.jar
+flashback_output/
+.mimosa/

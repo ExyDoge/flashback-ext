@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "flashbackext",
+  "version": "${version}",
+  "name": "Flashback Ext",
+  "description": "Personal Flashback extension: per-tick resource pack switching and entity summon/teleport inside replays.",
+  "authors": ["lx"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.lx.flashbackext.FlashbackExt"]
+  },
+  "mixins": ["flashbackext.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.10",
+    "minecraft": "=26.2",
+    "flashback": ">=0.43.0 <0.44",
+    "java": ">=25"
+  }
+}

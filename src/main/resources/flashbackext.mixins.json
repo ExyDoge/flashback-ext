@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "dev.lx.flashbackext.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "MixinMinecraft",
+    "MixinReplayServer",
+    "ReplayServerAccessor",
+    "MixinClientCommonPacketListener",
+    "MixinClientPacketListener",
+    "MixinDownloadedPackSource",
+    "MixinServerPackManager",
+    "MixinKeyframeTypeAdapter",
+    "MixinReplayServerKeyframeHandler",
+    "MixinFlashbackGson",
+    "MixinExportJob",
+    "MixinResourceLoadStateTracker",
+    "MixinTimelineWindow",
+    "MixinServerGamePacketListenerImpl",
+    "GameRendererAccessor",
+    "MinecraftAccessor"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
