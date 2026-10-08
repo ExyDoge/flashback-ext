@@ -124,6 +124,12 @@ export GRADLE_USER_HOME="E:/edesktop/Documents/dsh/scratch/gradle-home"
 
 ## 进展
 
+- **2026-10-07（GitHub 私有仓库）**：源码已上 `github.com/ExyDoge/flashback-ext`
+  （**PRIVATE**，main，初始提交 = 1.0.2）。新增 README.md（功能表 + 构建 + "不含
+  Flashback 本体"声明）；.gitignore 追加 `flashback_output/`（导出 MP4）与 `.mimosa/`。
+  仓库内**只有我们自己的源码**——无 Flashback jar/代码，符合 ARR。git 身份
+  ExyDoge / 524239128@qq.com；Mimosa 对 git commit 只给了兼容放行（无完整审计结论），
+  勿对外宣称"经过安全审计"。将来转公开前：补 LICENSE 决定 + 再向作者打招呼。
 - **2026-10-07（1.0.2，/gamemode 忽略）**：用户实测发现 /gamemode 被捕获且重放会
   改观众 ReplayPlayer 的模式（破坏旁观相机）——加入忽略列表：不捕获 + overlay 提示
   「改的是观众视角状态而非场景」。忽略列表现在是 summon / gamemode 两个 if 分支
