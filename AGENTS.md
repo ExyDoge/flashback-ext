@@ -124,6 +124,22 @@ export GRADLE_USER_HOME="E:/edesktop/Documents/dsh/scratch/gradle-home"
 
 ## 进展
 
+- **2026-10-24（1.1.0，MC 26.3 适配，分支 mc26.3）**：目标 = 26.3 实例
+  （`D:\.minecraft\versions\26.3-Fabric 0.19.5`，Flashback **0.43.6**-for-MC26.3，
+  fabric-api 0.165.0+26.3，Loader 仍 0.19.5，Java 25 不变）。**Flashback 侧挂点
+  0.43.3→0.43.6 零破坏**（getReplayServer/isExporting/getDataDirectory/EXPORT_JOB/
+  ReplayServer.currentTick+tickServer+getMetadata/ReplayUI.setInfoOverlay/
+  TimelineWindow.createNewKeyframe/ExportJob gui.overlay/ReplayServerKeyframeHandler/
+  Keyframe$TypeAdapter/FlashbackGson.build/state 包/实体入场门全在——0.43.6 的 diff
+  都是 26.2→26.3 原版 API 适配）。**原版侧唯一类搬家 = GameRenderer 从
+  `net.minecraft.client` → `net.minecraft.client.renderer`**（我们的 accessor 引用
+  本来就写的新包名，无需改）；其余签名全部 javap 实证：pendingReload/mainCamera/
+  player+handleChatCommand/startReload+finishReload/absSnapTo/load(ValueInput)/
+  parseCompoundFully/loadEntityRecursive(5参)/handleResourcePackPush+parseResourcePackUrl/
+  ResourcePackPushPacket id()url()hash()/AddEntityPacket.getId()/ChatCommandPacket.command()/
+  **DownloadedPackSource 与 ServerPackManager 在 `net.minecraft.client.resources.server`**
+  （pushPack 两个签名不变）。一次编译零错误 → flashback-ext-1.1.0.jar。⚠️ 运行期
+  行为（切包流/导出闸门在 Iris 1.11.7 下）未经实测，需用户在 26.3 实例验证。
 - **2026-10-07（GitHub 私有仓库）**：源码已上 `github.com/ExyDoge/flashback-ext`
   （**PRIVATE**，main，初始提交 = 1.0.2）。新增 README.md（功能表 + 构建 + "不含
   Flashback 本体"声明）；.gitignore 追加 `flashback_output/`（导出 MP4）与 `.mimosa/`。
